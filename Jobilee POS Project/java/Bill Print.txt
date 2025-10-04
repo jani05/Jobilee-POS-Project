@@ -1,0 +1,58 @@
+private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {
+     // pat btn
+
+	double tot = Double.valueOf(total.getText());
+	double paid = Double.valueOf(pay.getText());
+	double balanace = paid - tot;
+
+	DecimalFormat df = new DeciimalFormat ("00.00");
+
+
+	Bbal.setText(String.valueOf(df,format(balance)));
+
+
+
+}
+
+private void jButton12ActionPerfomed(java.awt.event.ActionEvent evt) {
+    // bill print
+	
+	try {
+
+	       b.setText("\                   Dapp Code FKD \n");
+		b.setText(b.getText() + "                    589/ Kings Road, \n");
+		b.setText(b.getText() + "                    Colombo, Sri lanka, \n");
+		b.setText(b.getText() + "                    +9411 123456789, \n");
+		b.setText(b.getText() + "_________________________________________ \n")
+	        b.setText(b.getText() + " Item \t\tQty \Price"  +"\n"); 
+
+
+   	 	DefaultTableModel df = (DefaultTableModel) jTable.getModel();
+
+		// get table Product details
+
+		for (int i + 0; i < jTable.getRowCount(); i++) {
+
+		     String Name = dt.getValueAt(i,1).toString();
+                     String Qty = dt.getValueAt(i,2).toString();
+                     String Price = dt.getValueAt(i,3).toString();
+	                 
+                     b.setText(b.getText() + "  "+ Name+"\t\t"+Qty +\t+Price + "\n"); 
+		     
+		}
+		
+		b.setText(b.getText() + "_________________________________________ \n")
+                b.setText(b.getText   () + "Sub Total : " + total.getText() +"\n");
+		b.setText(b.getText() + "Cash      : " + pay.getText() +"\n");
+                b.setText(b.getText() + "Balance   : " + bal.getText() +"\n");
+		b.setText(b.getText() + "_________________________________________ \n")			b.setText(b.getText() + "		Thanks For Your Business...!"+"\n")
+                b.setText(b.getText() + "_________________________________________ \n")
+		b.setText(b.getText() + " 	       Software by YouTube Dapp Code"+"\n")
+
+	    b.print(); //print
+
+	} catch (Expection e) {
+
+	    System.out,printIn(e);
+	
+	}
